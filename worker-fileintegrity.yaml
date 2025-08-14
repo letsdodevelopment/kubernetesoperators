@@ -1,0 +1,23 @@
+kind: FileIntegrity
+apiVersion: fileintegrity.openshift.io/v1alpha1
+metadata:
+  name: worker-fileintegrity
+  namespace: openshift-file-integrity
+spec:
+  nodeSelector:
+    node-role.kubernetes.io/worker: ""
+  config:
+    name: "myconfig"
+    gracePeriod: 20 # seconds, default 900 seconds
+    initialDelay: 60 # seconds, wait 60 seconds before you start integrity check
+    key: "config" # default cm is stored with the same name as the FileIntegrity CR
+    maxBackups:	5 # back up (of DB & logs) to be restored on the node, default is 5
+    namespace: openshift-file-integrity
+  tolerations:
+    - effect: "NoSchedule"
+      key: "crc"
+      operator: "Exists"
+  debug: false # would provide additional information
+status:
+  phase: Active # Running state of FileIntegrity scan (it could be initualizing | pending | Active)
+

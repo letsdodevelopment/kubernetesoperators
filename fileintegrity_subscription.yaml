@@ -1,0 +1,11 @@
+kind: Subscription
+apiVersion: operators.coreos.com/v1alpha1
+metadata:
+  namespace: openshift-file-integrity
+  name: file-integrity-operator
+spec:
+  installPlanApproval: Manual
+  name: file-integrity-operator
+  channel: stable
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
